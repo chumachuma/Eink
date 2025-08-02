@@ -48,7 +48,7 @@ find_library(LG_LIB lgpio lib/lg/)
 
 target_link_libraries(e-paper_lib ${LG_LIB})
 
-# https://files.waveshare.com/wiki/common/E-Paper_code.zip
+# https://github.com/waveshareteam/e-Paper
 target_link_libraries(${PROJECT_NAME} e-paper_lib)
 # https://github.com/joan2937/lg
 target_link_libraries(${PROJECT_NAME} ${LG_LIB})
