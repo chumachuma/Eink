@@ -42,6 +42,7 @@ include_directories(
   lib/e-Paper/Fonts
   lib/e-Paper/GUI
   lib/lg/inc
+  lib/CLI11/inc
 )
 
 find_library(LG_LIB lgpio lib/lg/)
@@ -52,3 +53,4 @@ target_link_libraries(e-paper_lib ${LG_LIB})
 target_link_libraries(${PROJECT_NAME} e-paper_lib)
 # https://github.com/joan2937/lg
 target_link_libraries(${PROJECT_NAME} ${LG_LIB})
+# https://github.com/CLIUtils/CLI11

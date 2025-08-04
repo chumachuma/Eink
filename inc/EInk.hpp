@@ -2,7 +2,18 @@
 #define _EINK_HPP_
 
 #include <cstddef>
+#include <string>
 #include <vector>
+
+struct ViewData
+{
+  std::vector<std::string> message;
+  std::string bmpPath;
+  unsigned int fontSize = 16;
+  unsigned int angle = 90;
+  bool invert = false;
+  bool clear = false;
+};
 
 class EInk
 {
@@ -10,7 +21,8 @@ class EInk
     EInk();
     virtual ~EInk();
     
-    void Run();
+    void SetViewData(const ViewData& a_viewData);
+    int Run();
 
   private:
     enum Step
@@ -22,7 +34,7 @@ class EInk
     };
     Step m_eStep;
     const std::vector<std::byte> m_vImage;
-    unsigned int m_rotation;
+    ViewData m_viewData;
 
     void Init();
     void Exit();
@@ -30,6 +42,7 @@ class EInk
     unsigned char* GetImage() const;
     void Draw() const;
     void Refresh() const;
+    void InvertColors();
 };
 
 #endif
