@@ -1,5 +1,6 @@
 #include "EInk.hpp"
 #include "CLI11.hpp"
+#include "StdinPipe.hpp"
 
 int main(int argc, char* argv[])
 {
@@ -36,6 +37,9 @@ int main(int argc, char* argv[])
   {
     return app.exit(error);
   }
+
+  auto pipeInput = CLI::StdinPipe();
+  data.message.insert(data.message.begin(), pipeInput.begin(), pipeInput.end());
 
   EInk eink{};
   eink.SetViewData(data);
